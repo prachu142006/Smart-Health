@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmartHealth Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>🌿 SmartHealth Dashboard - Navi Mumbai</h1>
+    <nav>
+      <a href="diseases.html">Disease Info</a>
+      <a href="index.html">Logout</a>
+    </nav>
+  </header>
+
+  <section class="dashboard">
+    <h2>Village Health Data</h2>
+    <table id="healthTable">
+      <thead>
+        <tr>
+          <th>Village</th>
+          <th>Temperature (°C)</th>
+          <th>Humidity (%)</th>
+          <th>pH Level</th>
+          <th>Risk</th>
+          <th>Disease</th>
+          <th>Timestamp</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+
+    <h2>Recent Alerts</h2>
+    <ul id="alertList"></ul>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>

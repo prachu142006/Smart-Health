@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Health Risks & Diseases</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background-color: #f8f9fa; }
+        .card { border-left: 6px solid; margin-bottom: 20px; transition: transform 0.3s; }
+        .card:hover { transform: translateY(-5px); }
+        .risk-high { border-color: #dc3545; }
+        .risk-moderate { border-color: #ffc107; }
+        .risk-low { border-color: #198754; }
+        .disease-icon { width: 30px; margin-right: 10px; }
+        .dashboard-btn { position: fixed; top: 20px; right: 20px; z-index: 1000; }
+        h1, h2 { margin-bottom: 20px; }
+        .card-text strong { font-weight: 600; }
+        .card-body { padding: 1rem 1.5rem; }
+        .quiz-card { transition: transform 0.2s; margin-bottom: 20px; }
+        .quiz-card:hover { transform: translateY(-3px); }
+        .quiz-option { text-align: left; }
+    </style>
+</head>
+<body>
+    <!-- Back to Dashboard button -->
+    <a href="dashboard.html" class="btn btn-primary dashboard-btn">⬅ Dashboard</a>
+
+    <div class="container mt-4">
+        <h1 class="text-primary text-center">💧 Waterborne Diseases & Health Risks</h1>
+
+        <!-- Educational Risk Explanation -->
+        <h2 class="text-secondary mt-5 mb-4">📊 How Risk is Calculated</h2>
+        <div class="row">
+            <div class="col-lg-4 col-md-6">
+                <div class="card risk-high shadow-sm">
+                    <div class="card-body">
+                        <h5>1️⃣ pH Level & Water Safety</h5>
+                        <p class="card-text"><strong>Low pH &lt; 6.5 → High Risk</strong></p>
+                        <p>Acidic water favors bacteria like 
+                            <span data-bs-toggle="tooltip" title="A bacterium causing Cholera, leading to severe diarrhea.">
+                                Vibrio cholerae
+                            </span> causing Cholera.
+                        </p>
+                        <p><strong>Health Impact:</strong> Gastrointestinal infections, diarrhea, dehydration.</p>
+                        <p><strong>Tip:</strong> Test water pH; avoid highly acidic sources.</p>
+                        <p><strong>Risk Level:</strong></p>
+                        <div class="progress mb-2">
+                            <div class="progress-bar bg-danger" role="progressbar" style="width: 80%;">High</div>
+                        </div>
+                        <div class="alert alert-info mt-2" role="alert">
+                            💡 Did you know? Neutral pH water (around 7) is generally safe to drink.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <div class="card risk-moderate shadow-sm">
+                    <div class="card-body">
+                        <h5>2️⃣ Humidity & Bacterial Growth</h5>
+                        <p class="card-text"><strong>High Humidity &gt; 80% → Moderate Risk</strong></p>
+                        <p>Promotes spread of bacteria like 
+                            <span data-bs-toggle="tooltip" title="A bacteria that can cause Typhoid fever.">Salmonella</span> (Typhoid).
+                        </p>
+                        <p><strong>Health Impact:</strong> Typhoid, diarrhea, general infections increase.</p>
+                        <p>
+                            <a class="btn btn-sm btn-info" data-bs-toggle="collapse" href="#humidityTips" role="button">
+                                Show Prevention Tips
+                            </a>
+                        </p>
+                        <div class="collapse" id="humidityTips">
+                            ✅ Keep water storage clean and covered <br>
+                            ✅ Avoid damp areas
+                        </div>
+                        <p><strong>Risk Level:</strong></p>
+                        <div class="progress mb-2">
+                            <div class="progress-bar bg-warning" role="progressbar" style="width: 60%;">Moderate</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <div class="card risk-moderate shadow-sm">
+                    <div class="card-body">
+                        <h5>3️⃣ Temperature & Mosquito-Borne Diseases</h5>
+                        <p class="card-text"><strong>High Temp &gt; 33°C → Moderate Risk</strong></p>
+                        <p>Warm weather encourages mosquitoes → 
+                            <span data-bs-toggle="tooltip" title="A viral infection transmitted by Aedes mosquitoes.">Dengue</span>, Chikungunya risk.
+                        </p>
+                        <p><strong>Health Impact:</strong> Viral infections from mosquito bites.</p>
+                        <p>
+                            <a class="btn btn-sm btn-info" data-bs-toggle="collapse" href="#tempTips" role="button">
+                                Show Prevention Tips
+                            </a>
+                        </p>
+                        <div class="collapse" id="tempTips">
+                            ✅ Remove stagnant water <br>
+                            ✅ Use mosquito repellents <br>
+                            ✅ Wear protective clothing
+                        </div>
+                        <p><strong>Risk Level:</strong></p>
+                        <div class="progress mb-2">
+                            <div class="progress-bar bg-warning" role="progressbar" style="width: 60%;">Moderate</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <div class="card risk-low shadow-sm">
+                    <div class="card-body">
+                        <h5>4️⃣ Safe Conditions</h5>
+                        <p>Normal pH, humidity, and temperature → Low Risk.</p>
+                        <p><strong>Tip:</strong> Regular water testing and hygiene maintain safety.</p>
+                        <p><strong>Risk Level:</strong></p>
+                        <div class="progress mb-2">
+                            <div class="progress-bar bg-success" role="progressbar" style="width: 30%;">Low</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Environmental Parameters -->
+        <h2 class="text-secondary mt-5 mb-4">🌡️ Environmental Parameters Explained</h2>
+        <div class="row">
+            <!-- Temperature -->
+            <div class="col-lg-4 col-md-6">
+                <div class="card shadow-sm mb-4 border-0">
+                    <div class="card-body">
+                        <h5>🌞 Temperature</h5>
+                        <p><strong>Measured in:</strong> °C (Celsius)</p>
+                        <p><strong>Normal Range:</strong> 25°C – 32°C</p>
+                        <p><strong>High Temperature (&gt;33°C):</strong> increases mosquito activity and favors diseases like 
+                            <span data-bs-toggle="tooltip" title="A mosquito-borne viral infection">Dengue</span> and 
+                            <span data-bs-toggle="tooltip" title="A viral fever spread by mosquitoes">Chikungunya</span>.
+                        </p>
+                        <div class="progress mb-2">
+                            <div class="progress-bar bg-warning" style="width: 70%;">High Heat Risk</div>
+                        </div>
+                        <p><strong>Tip:</strong> Keep surroundings clean, reduce stagnant water to control mosquitoes.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- pH Level -->
+            <div class="col-lg-4 col-md-6">
+                <div class="card shadow-sm mb-4 border-0">
+                    <div class="card-body">
+                        <h5>💧 Water pH Level</h5>
+                        <p><strong>Measured in:</strong> pH units (0–14 scale)</p>
+                        <p><strong>Safe Range:</strong> 6.5 – 8.5</p>
+                        <p><strong>Low pH (&lt;6.5):</strong> water becomes acidic, allowing growth of bacteria like 
+                            <span data-bs-toggle="tooltip" title="Bacteria that causes Cholera">Vibrio cholerae</span>.
+                        </p>
+                        <div class="progress mb-2">
+                            <div class="progress-bar bg-danger" style="width: 80%;">Acidic Risk</div>
+                        </div>
+                        <p><strong>Tip:</strong> Regularly test water sources and treat with lime if too acidic.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Humidity -->
+            <div class="col-lg-4 col-md-6">
+                <div class="card shadow-sm mb-4 border-0">
+                    <div class="card-body">
+                        <h5>💨 Humidity</h5>
+                        <p><strong>Measured in:</strong> % (Percentage of moisture in air)</p>
+                        <p><strong>Normal Range:</strong> 50% – 70%</p>
+                        <p><strong>High Humidity (&gt;80%):</strong> creates moist environments where 
+                            <span data-bs-toggle="tooltip" title="Bacteria responsible for Typhoid fever">Salmonella typhi</span> can thrive and spread easily.
+                        </p>
+                        <div class="progress mb-2">
+                            <div class="progress-bar bg-warning" style="width: 65%;">Moisture Risk</div>
+                        </div>
+                        <p><strong>Tip:</strong> Keep storage areas dry and ensure proper ventilation.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Diseases Section -->
+        <h2 class="text-secondary mt-5 mb-4">🦠 Common Diseases</h2>
+        <div class="row">
+            <div class="col-md-4">
+                <div class="card shadow-sm mb-3">
+                    <div class="card-body">
+                        <h5><img src="cholera-icon.png" class="disease-icon" alt=""> Cholera</h5>
+                        <p><strong>Cause:</strong> Contaminated water with <em>Vibrio cholerae</em></p>
+                        <p><strong>Symptoms:</strong> Diarrhea, dehydration, vomiting</p>
+                        <p>
+                            <a class="btn btn-sm btn-info" data-bs-toggle="collapse" href="#choleraTips" role="button">Show Prevention Tips</a>
+                        </p>
+                        <div class="collapse" id="choleraTips">
+                            ✅ Drink boiled water <br>
+                            ✅ Maintain hygiene <br>
+                            ✅ Avoid street food
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card shadow-sm mb-3">
+                    <div class="card-body">
+                        <h5><img src="typhoid-icon.png" class="disease-icon" alt=""> Typhoid</h5>
+                        <p><strong>Cause:</strong> Bacteria in contaminated food/water</p>
+                        <p><strong>Symptoms:</strong> Fever, weakness, stomach pain</p>
+                        <p>
+                            <a class="btn btn-sm btn-info" data-bs-toggle="collapse" href="#typhoidTips" role="button">Show Prevention Tips</a>
+                        </p>
+                        <div class="collapse" id="typhoidTips">
+                            ✅ Wash hands <br>
+                            ✅ Drink clean water <br>
+                            ✅ Cook food thoroughly
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card shadow-sm mb-3">
+                    <div class="card-body">
+                        <h5><img src="dengue-icon.png" class="disease-icon" alt=""> Dengue</h5>
+                        <p><strong>Cause:</strong> Virus transmitted by mosquitoes</p>
+                        <p><strong>Symptoms:</strong> High fever, headache, joint pain</p>
+                        <p>
+                            <a class="btn btn-sm btn-info" data-bs-toggle="collapse" href="#dengueTips" role="button">Show Prevention Tips</a>
+                        </p>
+                        <div class="collapse" id="dengueTips">
+                            ✅ Remove stagnant water <br>
+                            ✅ Use mosquito nets <br>
+                            ✅ Wear protective clothing
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mini Quiz Section -->
+        <h2 class="text-secondary mt-5 mb-4">📝 Quick Quiz</h2>
+        <div class="row g-3" id="quiz-section">
+            <!-- Question 1 -->
+            <div class="col-md-6 col-lg-4">
+                <div class="card shadow-sm p-3 quiz-card">
+                    <h6>1️⃣ Which pH level indicates high waterborne disease risk?</h6>
+                    <div class="d-grid gap-2 mt-2">
+                        <button class="btn btn-outline-primary quiz-option" onclick="checkQuiz(this, 'correct')">Less than 6.5</button>
+                        <button class="btn btn-outline-primary quiz-option" onclick="checkQuiz(this, 'wrong')">7</button>
+                        <button class="btn btn-outline-primary quiz-option" onclick="checkQuiz(this, 'wrong')">More than 8</button>
+                    </div>
+                    <p class="mt-2 quiz-result"></p>
+                </div>
+            </div>
+
+            <!-- Question 2 -->
+            <div class="col-md-6 col-lg-4">
+                <div class="card shadow-sm p-3 quiz-card">
+                    <h6>2️⃣ High humidity &gt;80% promotes which disease?</h6>
+                    <div class="d-grid gap-2 mt-2">
+                        <button class="btn btn-outline-primary quiz-option" onclick="checkQuiz(this, 'wrong')">Cholera</button>
+                        <button class="btn btn-outline-primary quiz-option" onclick="checkQuiz(this, 'correct')">Typhoid</button>
+                        <button class="btn btn-outline-primary quiz-option" onclick="checkQuiz(this, 'wrong')">Dengue</button>
+                    </div>
+                    <p class="mt-2 quiz-result"></p>
+                </div>
+            </div>
+
+            <!-- Question 3 -->
+            <div class="col-md-6 col-lg-4">
+                <div class="card shadow-sm p-3 quiz-card">
+                    <h6>3️⃣ Removing stagnant water helps prevent?</h6>
+                    <div class="d-grid gap-2 mt-2">
+                        <button class="btn btn-outline-primary quiz-option" onclick="checkQuiz(this, 'wrong')">Typhoid</button>
+                        <button class="btn btn-outline-primary quiz-option" onclick="checkQuiz(this, 'correct')">Dengue</button>
+                        <button class="btn btn-outline-primary quiz-option" onclick="checkQuiz(this, 'wrong')">Cholera</button>
+                    </div>
+                    <p class="mt-2 quiz-result"></p>
+                </div>
+            </div>
+
+            <!-- Question 4 -->
+            <div class="col-md-6 col-lg-4">
+                <div class="card shadow-sm p-3 quiz-card">
+                    <h6>4️⃣ Safe water pH range is?</h6>
+                    <div class="d-grid gap-2 mt-2">
+                        <button class="btn btn-outline-primary quiz-option" onclick="checkQuiz(this, 'wrong')">4-6</button>
+                        <button class="btn btn-outline-primary quiz-option" onclick="checkQuiz(this, 'correct')">6.5-8.5</button>
+                        <button class="btn btn-outline-primary quiz-option" onclick="checkQuiz(this, 'wrong')">9-11</button>
+                    </div>
+                    <p class="mt-2 quiz-result"></p>
+                </div>
+            </div>
+
+            <!-- Question 5 -->
+            <div class="col-md-6 col-lg-4">
+                <div class="card shadow-sm p-3 quiz-card">
+                    <h6>5️⃣ Which bacteria causes Cholera?</h6>
+                    <div class="d-grid gap-2 mt-2">
+                        <button class="btn btn-outline-primary quiz-option" onclick="checkQuiz(this, 'correct')">Vibrio cholerae</button>
+                        <button class="btn btn-outline-primary quiz-option" onclick="checkQuiz(this, 'wrong')">Salmonella</button>
+                        <button class="btn btn-outline-primary quiz-option" onclick="checkQuiz(this, 'wrong')">E.coli</button>
+                    </div>
+                    <p class="mt-2 quiz-result"></p>
+                </div>
+            </div>
+
+            <!-- Question 6 -->
+            <div class="col-md-6 col-lg-4">
+                <div class="card shadow-sm p-3 quiz-card">
+                    <h6>6️⃣ Typhoid is mainly spread through?</h6>
+                    <div class="d-grid gap-2 mt-2">
+                        <button class="btn btn-outline-primary quiz-option" onclick="checkQuiz(this, 'wrong')">Mosquito bites</button>
+                        <button class="btn btn-outline-primary quiz-option" onclick="checkQuiz(this, 'correct')">Contaminated food/water</button>
+                        <button class="btn btn-outline-primary quiz-option" onclick="checkQuiz(this, 'wrong')">Air droplets</button>
+                    </div>
+                    <p class="mt-2 quiz-result"></p>
+                </div>
+            </div>
+
+            <!-- Question 7 -->
+            <div class="col-md-6 col-lg-4">
+                <div class="card shadow-sm p-3 quiz-card">
+                    <h6>7️⃣ Mosquitoes spread which disease?</h6>
+                    <div class="d-grid gap-2 mt-2">
+                        <button class="btn btn-outline-primary quiz-option" onclick="checkQuiz(this, 'wrong')">Cholera</button>
+                        <button class="btn btn-outline-primary quiz-option" onclick="checkQuiz(this, 'wrong')">Typhoid</button>
+                        <button class="btn btn-outline-primary quiz-option" onclick="checkQuiz(this, 'correct')">Dengue</button>
+                    </div>
+                    <p class="mt-2 quiz-result"></p>
+                </div>
+            </div>
+
+            <!-- Question 8 -->
+            <div class="col-md-6 col-lg-4">
+                <div class="card shadow-sm p-3 quiz-card">
+                    <h6>8️⃣ Best way to avoid waterborne diseases?</h6>
+                    <div class="d-grid gap-2 mt-2">
+                        <button class="btn btn-outline-primary quiz-option" onclick="checkQuiz(this, 'correct')">Boil water & maintain hygiene</button>
+                        <button class="btn btn-outline-primary quiz-option" onclick="checkQuiz(this, 'wrong')">Drink unfiltered water</button>
+                        <button class="btn btn-outline-primary quiz-option" onclick="checkQuiz(this, 'wrong')">Ignore cleanliness</button>
+                    </div>
+                    <p class="mt-2 quiz-result"></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Score Display -->
+        <div class="text-center mt-4">
+            <button class="btn btn-success" onclick="showScore()">Submit Quiz</button>
+            <h4 class="mt-3" id="final-score"></h4>
+        </div>
+
+        <!-- References -->
+        <h2 class="text-secondary mt-5 mb-4">📚 Learn More</h2>
+        <ul>
+            <li><a href="https://www.who.int/news-room/fact-sheets/detail/drinking-water" target="_blank">WHO: Drinking Water</a></li>
+            <li><a href="https://www.cdc.gov/healthywater/" target="_blank">CDC: Healthy Water</a></li>
+        </ul>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Enable tooltips
+        var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+        var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+            return new bootstrap.Tooltip(tooltipTriggerEl);
+        });
+
+        // Quiz Score Tracking
+        let totalScore = 0;
+        const answered = new Set();
+
+        function checkQuiz(button, status) {
+            const parentCard = button.closest('.quiz-card');
+            const result = parentCard.querySelector('.quiz-result');
+
+            if (answered.has(parentCard)) return; // Prevent double counting
+
+            parentCard.querySelectorAll('.quiz-option').forEach(b => {
+                b.classList.remove('btn-success', 'btn-danger');
+                b.classList.add('btn-outline-primary');
+            });
+
+            if (status === 'correct') {
+                button.classList.remove('btn-outline-primary');
+                button.classList.add('btn-success');
+                result.innerHTML = "✅ Correct!";
+                totalScore++;
+            } else {
+                button.classList.remove('btn-outline-primary');
+                button.classList.add('btn-danger');
+                result.innerHTML = "❌ Wrong!";
+            }
+
+            answered.add(parentCard);
+        }
+
+        function showScore() {
+            const scoreDisplay = document.getElementById('final-score');
+            scoreDisplay.innerHTML = `Your Score: ${totalScore} / 8`;
+        }
+    </script>
+</body>
+</html>
